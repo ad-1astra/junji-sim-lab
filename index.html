@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Junji Sim Lab · Robotics Engineering Simulator</title>
+<meta name="claude:search" content="A 3D robotics engineering simulator of a two-wheeled self-balancing robot with a navy and orange dashboard. Learners tune a balance controller with sliders, drive with the keyboard, plan routes, train a reinforcement-learning brain and export Arduino firmware across 13 scored missions. Like a digital twin or robot control lab.">
+<style>
+:root{--navy:#002D5B;--navy2:#0A2440;--ink:#06182C;--panel:#0D2238;--line:#1E3A57;--txt:#E6EEF6;--mut:#8FA6BC;--or:#EF8633;--ok:#3FC79A;--bad:#E65C5C}
+*{box-sizing:border-box}html,body{margin:0;height:100vh;height:100dvh;background:var(--ink);color:var(--txt);font:13px/1.45 "Segoe UI",system-ui,sans-serif;overflow:hidden}
+header{height:48px;display:flex;align-items:center;gap:14px;padding:0 14px;background:var(--navy);border-bottom:2px solid var(--or)}
+header b{font-size:15px;letter-spacing:.3px}header .tag{color:var(--or);font-weight:700;font-size:11px;border:1px solid var(--or);padding:1px 7px;border-radius:4px}
+header .sp{flex:1}header a,header button{color:var(--txt);background:none;border:1px solid var(--line);border-radius:6px;padding:5px 10px;font:inherit;cursor:pointer;text-decoration:none}
+header button:hover,header a:hover{border-color:var(--or)}
+#app{display:grid;grid-template-columns:260px 1fr 360px;height:calc(100% - 48px)}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow:auto}
+.sec{padding:10px 12px;border-bottom:1px solid var(--line)}.sec h3{margin:0 0 8px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)}
+.mis{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;border-radius:6px;cursor:pointer;border:1px solid transparent}
+.mis:hover{background:#12304D}.mis.on{background:#12304D;border-color:var(--or)}
+.mis .n{min-width:24px;height:24px;border-radius:5px;background:var(--navy);display:grid;place-items:center;font-weight:700;font-size:11px}
+.mis.done .n{background:var(--ok);color:#002}.mis .t{font-weight:600}.mis .s{color:var(--or);font-size:11px;letter-spacing:1px}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.prog i{display:block;height:100%;background:var(--or)}
+main{position:relative;display:flex;flex-direction:column;min-width:0}
+#view{flex:1;position:relative;min-height:0}#view canvas{display:block;width:100%;height:100%}
+.hud{position:absolute;top:10px;left:10px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.kpi{background:rgba(6,24,44,.82);border:1px solid var(--line);border-radius:6px;padding:5px 10px;min-width:86px}
+.kpi small{display:block;color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:1px}.kpi b{font:600 16px Consolas,monospace}
+.cams{position:absolute;top:10px;right:10px;display:flex;gap:4px}.cams button{background:rgba(6,24,44,.82);color:var(--txt);border:1px solid var(--line);border-radius:5px;padding:4px 9px;cursor:pointer;font:inherit}
+.cams button.on{border-color:var(--or);color:var(--or)}
+.brief{position:absolute;left:10px;bottom:10px;max-width:520px;background:rgba(6,24,44,.9);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:6px;padding:10px 12px}
+.brief h2{margin:0 0 4px;font-size:15px}.brief p{margin:3px 0;color:#C9D7E4}.brief .crit{color:var(--or);font-weight:600}
+.status{position:absolute;right:10px;bottom:10px;padding:8px 14px;border-radius:6px;font-weight:700;display:none}
+.bar{display:flex;gap:6px;align-items:center;padding:8px 10px;background:var(--panel);border-top:1px solid var(--line);flex-wrap:wrap}
+.btn{background:var(--navy);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:7px 12px;font:600 12px inherit;font-family:inherit;cursor:pointer}
+.btn:hover{border-color:var(--or)}.btn.pri{background:var(--or);color:#1A0E00;border-color:var(--or)}.btn:disabled{opacity:.4;cursor:default}
+.bar .sp{flex:1}.bar label{color:var(--mut)}
+.tabs{display:flex;flex-wrap:wrap;gap:2px;padding:8px 8px 0}.tabs button{flex:1;min-width:30%;background:none;border:1px solid var(--line);color:var(--mut);padding:6px 4px;border-radius:5px 5px 0 0;cursor:pointer;font:600 11px inherit;font-family:inherit}
+.tabs button.on{color:var(--txt);border-color:var(--or);background:#12304D}
+.pane{display:none;padding:10px 12px}.pane.on{display:block}
+.row{display:grid;grid-template-columns:110px 1fr 54px;gap:8px;align-items:center;margin:7px 0}
+.row span{color:var(--mut)}.row output{font:600 12px Consolas,monospace;text-align:right}
+input[type=range]{width:100%;accent-color:var(--or)}select{width:100%;background:var(--ink);color:var(--txt);border:1px solid var(--line);border-radius:5px;padding:4px}
+.chk{display:flex;align-items:center;gap:8px;margin:7px 0;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}td{padding:4px 6px;border-bottom:1px solid var(--line)}td.ok{color:var(--ok);font-weight:700}td.bad{color:var(--bad);font-weight:700}
+pre{background:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px;font-size:10.5px;max-height:300px;overflow:auto;white-space:pre-wrap}
+.charts{padding:6px 10px 10px}.chart{margin-top:6px}.chart small{color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:1px}.chart canvas{width:100%;height:64px;background:var(--ink);border:1px solid var(--line);border-radius:4px;display:block}
+.note{color:var(--mut);font-size:12px}.keys{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:0 5px;font-family:Consolas,monospace}
+@media (max-width:1100px){#app{grid-template-columns:1fr;grid-template-rows:auto 60vh auto;overflow:auto;height:auto}body{overflow:auto}}
+</style></head><body>
+<header><b>JUNJI SIM LAB</b><span class="tag">DIGITAL TWIN · PHYSICAL AI</span><span class="note">Simulate → Train → Randomise → Evaluate → Deploy</span><span class="sp"></span>
+<button id="report">⬇ Export lab report (KATE-D)</button></header>
+<div id="app">
+  <aside>
+    <div class="sec"><h3>Engineer</h3><div id="who" class="note"></div><div class="prog" style="margin-top:6px"><i id="progbar" style="width:0"></i></div><div id="progtxt" class="note" style="margin-top:4px"></div></div>
+    <div class="sec"><h3>Missions</h3><div id="missions"></div></div>
+    <div class="sec note"><b>Robot:</b> Junji v1 · 2 × TT 1:48 gear-motor · L298N · 3 × 18650 · HC-SR04 · MPU-6050 IMU · 1440 CPR encoders · 100 Hz control.</div>
+  </aside>
+  <main>
+    <div class="bar" style="border-top:0;border-bottom:1px solid var(--line)">
+      <button class="btn pri" id="run">▶ Run</button><button class="btn" id="reset">⟲ Reset</button>
+      <button class="btn" id="pushF">Push → 3 N</button><button class="btn" id="pushB">← Push 3 N</button>
+      <label>Speed</label><select id="ts" style="width:70px"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+      <span class="sp"></span><span class="note">Drive: <span class="keys">W A S D</span> / arrows (Teleop missions)</span>
+    </div>
+    <div id="view">
+      <div class="hud">
+        <div class="kpi"><small>Sim time</small><b id="k_t">0.00 s</b></div><div class="kpi"><small>Tilt</small><b id="k_tilt">0.0°</b></div>
+        <div class="kpi"><small>Speed</small><b id="k_v">0.00</b></div><div class="kpi"><small>Ultrasonic</small><b id="k_s">–</b></div>
+        <div class="kpi"><small>Motor L / R</small><b id="k_u">0 / 0</b></div><div class="kpi"><small>State</small><b id="k_st">READY</b></div>
+      </div>
+      <div class="cams"><button data-c="chase" class="on">Chase</button><button data-c="orbit">Orbit</button><button data-c="top">Top</button><button data-c="side">Side</button></div>
+      <div class="brief" id="brief"></div>
+      <div class="status" id="status"></div>
+    </div>
+  </main>
+  <aside style="border-right:0;border-left:1px solid var(--line)">
+    <div class="tabs" id="tabs"></div>
+    <div id="panes"></div>
+    <div class="sec charts" style="border-top:1px solid var(--line)"><h3>Live telemetry</h3>
+      <div class="chart"><small>Tilt (°)</small><canvas id="c_tilt"></canvas></div>
+      <div class="chart"><small>Motor duty L (orange) / R (white)</small><canvas id="c_u"></canvas></div>
+      <div class="chart"><small>Ultrasonic distance (m)</small><canvas id="c_s"></canvas></div>
+    </div>
+  </aside>
+</div>
+<script src="lib/three.min.js"></script>
+<script src="js/simcore.js"></script>
+<script src="js/simlab.js"></script>
+</body></html>

@@ -1,86 +1,141 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Junji Sim Lab · Robotics Engineering Simulator</title>
-<meta name="claude:search" content="A 3D robotics engineering simulator of a two-wheeled self-balancing robot with a navy and orange dashboard. Learners tune a balance controller with sliders, drive with the keyboard, plan routes, train a reinforcement-learning brain and export Arduino firmware across 13 scored missions. Like a digital twin or robot control lab.">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Junji Robot Academy</title>
+<link rel="stylesheet" href="css/style.css">
 <style>
-:root{--navy:#002D5B;--navy2:#0A2440;--ink:#06182C;--panel:#0D2238;--line:#1E3A57;--txt:#E6EEF6;--mut:#8FA6BC;--or:#EF8633;--ok:#3FC79A;--bad:#E65C5C}
-*{box-sizing:border-box}html,body{margin:0;height:100vh;height:100dvh;background:var(--ink);color:var(--txt);font:13px/1.45 "Segoe UI",system-ui,sans-serif;overflow:hidden}
-header{height:48px;display:flex;align-items:center;gap:14px;padding:0 14px;background:var(--navy);border-bottom:2px solid var(--or)}
-header b{font-size:15px;letter-spacing:.3px}header .tag{color:var(--or);font-weight:700;font-size:11px;border:1px solid var(--or);padding:1px 7px;border-radius:4px}
-header .sp{flex:1}header a,header button{color:var(--txt);background:none;border:1px solid var(--line);border-radius:6px;padding:5px 10px;font:inherit;cursor:pointer;text-decoration:none}
-header button:hover,header a:hover{border-color:var(--or)}
-#app{display:grid;grid-template-columns:260px 1fr 360px;height:calc(100% - 48px)}
-aside{background:var(--panel);border-right:1px solid var(--line);overflow:auto}
-.sec{padding:10px 12px;border-bottom:1px solid var(--line)}.sec h3{margin:0 0 8px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)}
-.mis{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;border-radius:6px;cursor:pointer;border:1px solid transparent}
-.mis:hover{background:#12304D}.mis.on{background:#12304D;border-color:var(--or)}
-.mis .n{min-width:24px;height:24px;border-radius:5px;background:var(--navy);display:grid;place-items:center;font-weight:700;font-size:11px}
-.mis.done .n{background:var(--ok);color:#002}.mis .t{font-weight:600}.mis .s{color:var(--or);font-size:11px;letter-spacing:1px}
-.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.prog i{display:block;height:100%;background:var(--or)}
-main{position:relative;display:flex;flex-direction:column;min-width:0}
-#view{flex:1;position:relative;min-height:0}#view canvas{display:block;width:100%;height:100%}
-.hud{position:absolute;top:10px;left:10px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
-.kpi{background:rgba(6,24,44,.82);border:1px solid var(--line);border-radius:6px;padding:5px 10px;min-width:86px}
-.kpi small{display:block;color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:1px}.kpi b{font:600 16px Consolas,monospace}
-.cams{position:absolute;top:10px;right:10px;display:flex;gap:4px}.cams button{background:rgba(6,24,44,.82);color:var(--txt);border:1px solid var(--line);border-radius:5px;padding:4px 9px;cursor:pointer;font:inherit}
-.cams button.on{border-color:var(--or);color:var(--or)}
-.brief{position:absolute;left:10px;bottom:10px;max-width:520px;background:rgba(6,24,44,.9);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:6px;padding:10px 12px}
-.brief h2{margin:0 0 4px;font-size:15px}.brief p{margin:3px 0;color:#C9D7E4}.brief .crit{color:var(--or);font-weight:600}
-.status{position:absolute;right:10px;bottom:10px;padding:8px 14px;border-radius:6px;font-weight:700;display:none}
-.bar{display:flex;gap:6px;align-items:center;padding:8px 10px;background:var(--panel);border-top:1px solid var(--line);flex-wrap:wrap}
-.btn{background:var(--navy);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:7px 12px;font:600 12px inherit;font-family:inherit;cursor:pointer}
-.btn:hover{border-color:var(--or)}.btn.pri{background:var(--or);color:#1A0E00;border-color:var(--or)}.btn:disabled{opacity:.4;cursor:default}
-.bar .sp{flex:1}.bar label{color:var(--mut)}
-.tabs{display:flex;flex-wrap:wrap;gap:2px;padding:8px 8px 0}.tabs button{flex:1;min-width:30%;background:none;border:1px solid var(--line);color:var(--mut);padding:6px 4px;border-radius:5px 5px 0 0;cursor:pointer;font:600 11px inherit;font-family:inherit}
-.tabs button.on{color:var(--txt);border-color:var(--or);background:#12304D}
-.pane{display:none;padding:10px 12px}.pane.on{display:block}
-.row{display:grid;grid-template-columns:110px 1fr 54px;gap:8px;align-items:center;margin:7px 0}
-.row span{color:var(--mut)}.row output{font:600 12px Consolas,monospace;text-align:right}
-input[type=range]{width:100%;accent-color:var(--or)}select{width:100%;background:var(--ink);color:var(--txt);border:1px solid var(--line);border-radius:5px;padding:4px}
-.chk{display:flex;align-items:center;gap:8px;margin:7px 0;color:var(--mut)}
-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}td{padding:4px 6px;border-bottom:1px solid var(--line)}td.ok{color:var(--ok);font-weight:700}td.bad{color:var(--bad);font-weight:700}
-pre{background:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px;font-size:10.5px;max-height:300px;overflow:auto;white-space:pre-wrap}
-.charts{padding:6px 10px 10px}.chart{margin-top:6px}.chart small{color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:1px}.chart canvas{width:100%;height:64px;background:var(--ink);border:1px solid var(--line);border-radius:4px;display:block}
-.note{color:var(--mut);font-size:12px}.keys{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:0 5px;font-family:Consolas,monospace}
-@media (max-width:1100px){#app{grid-template-columns:1fr;grid-template-rows:auto 60vh auto;overflow:auto;height:auto}body{overflow:auto}}
-</style></head><body>
-<header><b>JUNJI SIM LAB</b><span class="tag">DIGITAL TWIN · PHYSICAL AI</span><span class="note">Simulate → Train → Randomise → Evaluate → Deploy</span><span class="sp"></span>
-<button id="report">⬇ Export lab report (KATE-D)</button></header>
-<div id="app">
-  <aside>
-    <div class="sec"><h3>Engineer</h3><div id="who" class="note"></div><div class="prog" style="margin-top:6px"><i id="progbar" style="width:0"></i></div><div id="progtxt" class="note" style="margin-top:4px"></div></div>
-    <div class="sec"><h3>Missions</h3><div id="missions"></div></div>
-    <div class="sec note"><b>Robot:</b> Junji v1 · 2 × TT 1:48 gear-motor · L298N · 3 × 18650 · HC-SR04 · MPU-6050 IMU · 1440 CPR encoders · 100 Hz control.</div>
-  </aside>
-  <main>
-    <div class="bar" style="border-top:0;border-bottom:1px solid var(--line)">
-      <button class="btn pri" id="run">▶ Run</button><button class="btn" id="reset">⟲ Reset</button>
-      <button class="btn" id="pushF">Push → 3 N</button><button class="btn" id="pushB">← Push 3 N</button>
-      <label>Speed</label><select id="ts" style="width:70px"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
-      <span class="sp"></span><span class="note">Drive: <span class="keys">W A S D</span> / arrows (Teleop missions)</span>
-    </div>
-    <div id="view">
-      <div class="hud">
-        <div class="kpi"><small>Sim time</small><b id="k_t">0.00 s</b></div><div class="kpi"><small>Tilt</small><b id="k_tilt">0.0°</b></div>
-        <div class="kpi"><small>Speed</small><b id="k_v">0.00</b></div><div class="kpi"><small>Ultrasonic</small><b id="k_s">–</b></div>
-        <div class="kpi"><small>Motor L / R</small><b id="k_u">0 / 0</b></div><div class="kpi"><small>State</small><b id="k_st">READY</b></div>
+  #preview { width: 100%; height: 260px; border-radius: 24px; background: linear-gradient(#cfe6fa, #fdf0e1); box-shadow: var(--shadow); display: block; }
+  .setup { display: grid; grid-template-columns: 1fr 320px; gap: 18px; align-items: start; }
+  @media (max-width: 800px) { .setup { grid-template-columns: 1fr; } }
+  .badges { display: flex; gap: 10px; flex-wrap: wrap; }
+  .badge { background: #fff; border-radius: 18px; padding: 10px 14px; box-shadow: var(--shadow); font-weight: 800; color: var(--ink2); }
+  .badge.on { background: var(--sun); color: var(--blue); }
+</style>
+</head>
+<body class="hub">
+<header>
+  <div class="logo">🤖</div>
+  <div style="flex:1">
+    <h1>Junji Robot Academy</h1>
+    <div style="opacity:.85">AI and Coding for Robot Learning · Weeks 1–4</div>
+  </div>
+  <div class="pill" id="who" style="color:var(--blue)">⭐ 0</div>
+</header>
+<main>
+  <section id="setup">
+    <div class="section-title"><span class="n">1</span><h2>Who is playing?</h2></div>
+    <div class="setup">
+      <div>
+        <p style="font-weight:700;margin:0 0 8px">Your first name only. Never your full name or school.</p>
+        <input class="name" id="name" maxlength="16" placeholder="First name" autocomplete="off">
+        <h3 style="margin-top:18px">How old are you?</h3>
+        <div class="ages" id="ages"></div>
+        <h3 style="margin-top:18px">Make your robot buddy</h3>
+        <div class="buddy" id="colors"></div>
+        <div class="buddy" id="hats" style="margin-top:10px"></div>
       </div>
-      <div class="cams"><button data-c="chase" class="on">Chase</button><button data-c="orbit">Orbit</button><button data-c="top">Top</button><button data-c="side">Side</button></div>
-      <div class="brief" id="brief"></div>
-      <div class="status" id="status"></div>
+      <div>
+        <canvas id="preview" aria-label="Your robot buddy"></canvas>
+        <p style="text-align:center;font-weight:800;color:var(--blue);margin:8px 0 0">This is Junji, your robot buddy!</p>
+      </div>
     </div>
-  </main>
-  <aside style="border-right:0;border-left:1px solid var(--line)">
-    <div class="tabs" id="tabs"></div>
-    <div id="panes"></div>
-    <div class="sec charts" style="border-top:1px solid var(--line)"><h3>Live telemetry</h3>
-      <div class="chart"><small>Tilt (°)</small><canvas id="c_tilt"></canvas></div>
-      <div class="chart"><small>Motor duty L (orange) / R (white)</small><canvas id="c_u"></canvas></div>
-      <div class="chart"><small>Ultrasonic distance (m)</small><canvas id="c_s"></canvas></div>
-    </div>
-  </aside>
-</div>
+  </section>
+
+  <section>
+    <div class="section-title"><span class="n">2</span><h2>Pick a week and play</h2></div>
+    <div class="weeks" id="weeks"></div>
+  </section>
+
+  <section>
+    <div class="section-title"><span class="n">3</span><h2>Your badges</h2></div>
+    <div class="badges" id="badges"></div>
+  </section>
+
+  <section>
+    <div class="section-title"><span class="n">4</span><h2>Hand in your work on KATE-D</h2></div>
+    <div class="howto" id="howto"></div>
+    <p style="margin-top:14px"><a class="btn blue" href="teacher.html">👩🏽‍🏫 Teacher guide</a></p>
+  </section>
+</main>
 <script src="lib/three.min.js"></script>
-<script src="js/simcore.js"></script>
-<script src="js/simlab.js"></script>
-</body></html>
+<script src="js/engine.js"></script>
+<script>
+(function () {
+  const h = RA.h, D = RA.data;
+  const WEEKS = [
+    { n: 1, url: 'week1.html', e: '🏙️', bg: 'linear-gradient(135deg,#ffd7b0,#ffe9a8)', title: 'Robot Town', idea: 'Robots sense, think and act. AI learns from examples.' },
+    { n: 2, url: 'week2.html', e: '🌼', bg: 'linear-gradient(135deg,#c9f0c0,#bfe3ff)', title: 'Garden Path', idea: 'An algorithm is a recipe: clear steps, in the right order.' },
+    { n: 3, url: 'week3.html', e: '🎵', bg: 'linear-gradient(135deg,#ffd0e2,#d8d0ff)', title: 'Loop Party & Battery Race', idea: 'Computers repeat (loops) and decide (if / else).' },
+    { n: 4, url: 'week4.html', e: '🔬', bg: 'linear-gradient(135deg,#cfe6fa,#e9f6fd)', title: 'Junji Lab', idea: 'Ask clearly, then check. Test the brain, find the bug, fix it.' },
+  ];
+  const HANDIN = {
+    1: ['Play your week game with a grown-up next to you.', 'When you see the 🏅 badge, call your teacher.', 'Your teacher takes a photo of your screen.', 'Your teacher puts the photo on KATE-D for you.'],
+    2: ['Finish all the missions and get your 🏅 badge.', 'Open the Colab notebook link on KATE-D with your teacher.', 'Press ▶ on each cell, top to bottom.', 'Your teacher helps you click Share and paste the link on KATE-D.'],
+    3: ['Win every mission (aim for 3 stars).', 'Open the Colab link on KATE-D. File → Save a copy in Drive.', 'Run every cell with Shift + Enter and answer the Q boxes.', 'Share → Anyone with the link → Copy link → paste it on KATE-D.'],
+    4: ['Win every mission and write down your best score.', 'Open your Colab copy (File → Save a copy in Drive).', 'Fill every plan/predict box BEFORE you run the code.', 'Run the hand-in cell, then Share → Anyone with the link → paste on KATE-D.'],
+    5: ['Clear every mission, including the test-all levels.', 'Work in your own Colab copy; log every AI prompt you use.', 'Plan / predict first, then run; explain every line you hand in.', 'Run hand_in("name"), share "Anyone with the link", paste on KATE-D.'],
+  };
+
+  // ---------- setup form
+  const nameIn = document.getElementById('name'); nameIn.value = D.name;
+  nameIn.addEventListener('input', () => { D.name = nameIn.value.replace(/[^\p{L} \-]/gu, '').slice(0, 16); RA.save(); });
+  function drawAges() {
+    const box = document.getElementById('ages'); box.innerHTML = '';
+    RA.AGES.forEach((a) => box.append(h('button', { class: 'age' + (D.age === a.id ? ' sel' : ''), type: 'button', onclick: () => { D.age = a.id; RA.save(); drawAll(); RA.sfx.good(); } },
+      h('div', { class: 'e' }, a.e), h('b', {}, 'Age ' + a.range), h('div', { style: { fontWeight: 800, color: 'var(--orange)' } }, a.name), h('span', {}, a.how))));
+  }
+  function drawBuddy() {
+    const c = document.getElementById('colors'); c.innerHTML = '';
+    RA.BUDDY_COLORS.forEach((col) => c.append(h('button', { class: 'swatch' + (D.color === col ? ' sel' : ''), style: { background: col }, 'aria-label': 'Colour ' + col, onclick: () => { D.color = col; RA.save(); drawBuddy(); rebuild(); } })));
+    const hs = document.getElementById('hats'); hs.innerHTML = '';
+    RA.HATS.forEach((t) => hs.append(h('button', { class: 'chip' + (D.hat === t.id ? ' sel' : ''), onclick: () => { D.hat = t.id; RA.save(); drawBuddy(); rebuild(); } }, h('span', { class: 'e' }, t.e), t.label)));
+  }
+  function drawWeeks() {
+    const w = document.getElementById('weeks'); w.innerHTML = '';
+    if (D.age >= 3) {   // ages 9-19: professional digital-twin simulator instead of the kids' games
+      w.append(h('a', { class: 'week', href: 'simlab.html', style: { gridColumn: '1 / -1' } },
+        h('div', { class: 'pic', style: { background: 'linear-gradient(135deg,#002D5B,#0A2440)', color: '#EF8633' } }, '🛰️'),
+        h('div', { class: 'body' }, h('small', {}, 'Weeks 1–4 · Digital twin'), h('b', {}, 'Junji Sim Lab: robotics engineering simulator'),
+          h('span', {}, '13 missions: control, sensors, hardware design, autonomous driving, reinforcement learning, sim-to-real, firmware deploy.'),
+          h('span', { class: 'stars', style: { marginTop: 'auto' } }, 'Open the lab →'))));
+      return;
+    }
+    WEEKS.forEach((wk) => {
+      let st = 0; for (const k in D.stars) if (k.startsWith('w' + wk.n + ':')) st += D.stars[k];
+      w.append(h('a', { class: 'week', href: D.age ? wk.url : '#setup', onclick: (e) => { if (!D.age) { e.preventDefault(); alertAge(); } } },
+        h('div', { class: 'pic', style: { background: wk.bg } }, wk.e),
+        h('div', { class: 'body' }, h('small', {}, 'Week ' + wk.n), h('b', {}, wk.title), h('span', {}, wk.idea), h('span', { class: 'stars', style: { marginTop: 'auto' } }, '⭐ ' + st))));
+    });
+  }
+  function alertAge() { RA.ui.card({ emoji: '🎂', title: 'Pick your age first!', body: ['Tap your age group at the top, then choose a week.'], buttons: [{ label: 'OK' }] }); }
+  function drawBadges() {
+    const b = document.getElementById('badges'); b.innerHTML = '';
+    WEEKS.forEach((wk) => b.append(h('div', { class: 'badge' + (D.badges['w' + wk.n] ? ' on' : '') }, (D.badges['w' + wk.n] ? '🏅 ' : '🔒 ') + 'Week ' + wk.n + ' · ' + wk.title)));
+  }
+  function drawHowto() {
+    const box = document.getElementById('howto'); box.innerHTML = '';
+    (HANDIN[D.age || 3]).forEach((t, i) => box.append(h('div', {}, h('div', { class: 'n' }, i + 1), h('div', { style: { fontWeight: 700 } }, t))));
+  }
+  function drawAll() { drawAges(); drawWeeks(); drawBadges(); drawHowto(); document.getElementById('who').textContent = '⭐ ' + RA.totalStars(); }
+  drawAll(); drawBuddy();
+
+  // ---------- 3D buddy preview
+  const cv = document.getElementById('preview');
+  const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+  r.outputEncoding = THREE.sRGBEncoding; r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true;
+  const sc = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(35, 1, 0.1, 50); cam.position.set(0, 2.2, 6.2); cam.lookAt(0, 1.1, 0);
+  sc.add(new THREE.HemisphereLight(0xffffff, 0x9cc8e8, 0.9)); const sun = new THREE.DirectionalLight(0xfff1dc, 1.4); sun.position.set(3, 6, 4); sun.castShadow = true; sc.add(sun);
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 1.9, 0.2, 48), RA.mat('#ffffff')); disc.position.y = -0.1; disc.receiveShadow = true; sc.add(disc);
+  let bot = null;
+  function rebuild() { if (bot) sc.remove(bot); bot = RA.junji(); sc.add(bot); }
+  rebuild();
+  function size() { const w = cv.clientWidth, hh = cv.clientHeight; r.setSize(w, hh, false); cam.aspect = w / hh; cam.updateProjectionMatrix(); }
+  addEventListener('resize', size); size();
+  (function loop(t) { if (bot) { bot.rotation.y = t / 1600; bot.setLean(Math.sin(t / 500) * 6); } r.render(sc, cam); requestAnimationFrame(loop); })(0);
+  if (!D.age) setTimeout(() => RA.ui.card({ emoji: '👋', title: 'Welcome to Junji Robot Academy!', body: ['Type your first name, tap your age, and make your robot buddy. Then pick a week to play!'], buttons: [{ label: "Let's start!" }] }), 300);
+})();
+</script>
+</body>
+</html>

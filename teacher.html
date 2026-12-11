@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher Guide · Junji Robot Academy · Weeks 1–4</title>
+<style>
+  :root { --blue: #002D5B; --orange: #EF8633; --bg: #F4FAFF; --c1: #E3F0F8; --ink: #111D23; --ink2: #4C616C; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "Segoe UI", Nunito, system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  header { background: var(--blue); color: #fff; padding: 22px 28px; }
+  header h1 { margin: 0; font-size: 26pt; } header p { margin: 4px 0 0; color: #cfe3f5; }
+  main { max-width: 1000px; margin: 0 auto; padding: 10px 24px 40px; }
+  h2 { color: var(--blue); border-bottom: 4px solid var(--orange); padding-bottom: 4px; margin-top: 30px; page-break-after: avoid; }
+  h3 { color: var(--orange); margin: 18px 0 6px; page-break-after: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 10.5pt; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  th { background: var(--blue); color: #fff; text-align: left; padding: 6px 8px; }
+  td { background: #fff; padding: 6px 8px; border-bottom: 2px solid var(--c1); vertical-align: top; }
+  .box { background: #fff; border-left: 8px solid var(--orange); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+  code { background: var(--c1); padding: 1px 5px; border-radius: 4px; }
+  .k { color: var(--orange); font-weight: 800; }
+  a.back { color: #fff; }
+  @media print { a.back { display: none; } main { padding-top: 0; } h2 { page-break-before: auto; } .pb { page-break-before: always; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Teacher Guide · Weeks 1–4</h1>
+  <p>AI and Coding for Robot Learning · Junji Robot Academy · 1 hour theory + 1½ hours project · <a class="back" href="index.html">← back to the games</a></p>
+</header>
+<main>
+
+<h2>1. The model in one page</h2>
+<div class="box"><b>Hour 1 — teach (theory).</b> Use the 15-slide overview deck <code>Weeks1-4_Overview_Slides.pdf</code>. Do not teach all 5 detailed presentations on KATE-D. Point learners to them for detail.<br>
+<b>Next 1½ hours — build (project).</b> Learners play the 3D missions for their age, then complete their age’s Colab notebook and hand in on KATE-D. <b>They work on their own.</b> You coach with questions, not answers.</div>
+<table>
+  <tr><th>Time</th><th>Slides</th><th>What you do</th><th>What learners do</th></tr>
+  <tr><td>0:00–0:05</td><td>1–3</td><td>Welcome, Junji, today’s plan, 5 class rules</td><td>Say the rules back. Pick a partner.</td></tr>
+  <tr><td>0:05–0:18</td><td>4–5</td><td>Week 1: sense → think → act; AI learns from examples. Play “Robot Says” standing up: green = walk on the spot, red = freeze, blue = turn.</td><td>Robot or not? Thumbs up / down and say why. “How do you know it’s a mango?”</td></tr>
+  <tr><td>0:18–0:32</td><td>6–7</td><td>Week 2: instruction → algorithm → program; order matters; bugs; flowchart; <code>def</code>.</td><td>Tea recipe mix-up (B C E D A) out loud. Program a friend with FORWARD / LEFT / RIGHT / STOP.</td></tr>
+  <tr><td>0:32–0:46</td><td>8–9</td><td>Week 3: variables, for / while loops, if / elif / else.</td><td>Clap, clap, stomp × 4. “Robot says IF…” game.</td></tr>
+  <tr><td>0:46–0:56</td><td>10–11</td><td>Week 4: vibe coding loop, 4-part prompt, KP / KD, the minus-sign bug.</td><td>“Draw what I say” back to back (vague vs precise).</td></tr>
+  <tr><td>0:56–1:00</td><td>12–15</td><td>Outcomes for each age, build missions, Colab steps, hand in.</td><td>Open the games, set name + age.</td></tr>
+  <tr><td>1:00–1:45</td><td>—</td><td>Walk around. Ask the questions in section 4. Do not touch keyboards.</td><td>3D missions for Weeks 1–4 (aim for a 🏅 badge per week).</td></tr>
+  <tr><td>1:45–2:25</td><td>—</td><td>Ages 3–6: sit with them (or a helper) for Colab.</td><td>Colab game notebook for their age: ▶ on each Week.</td></tr>
+  <tr><td>2:25–2:30</td><td>15</td><td>Check every learner has pasted a link on KATE-D.</td><td>▶ Get my certificate 🏅 → Share → paste link.</td></tr>
+</table>
+
+<h3>How learners help themselves (so you don’t have to)</h3>
+<table>
+  <tr><th>Step</th><th>Where the help is</th></tr>
+  <tr><td>1. Hint in the game</td><td>Every failed mission shows a tip card. The 🔊 button reads cards aloud (ages 3–9 hear them automatically).</td></tr>
+  <tr><td>2. Orange / coach box</td><td>The Colab notebooks use the same games and the same tip cards.</td></tr>
+  <tr><td>3. Ask 3 before me</td><td>Partner → another pair → the KATE-D detailed presentation → teacher.</td></tr>
+  <tr><td>4. Teacher</td><td>Ask a question back: “What did you expect? What happened? What is ONE thing you could change?”</td></tr>
+</table>
+
+<h2>2. Setting up (once)</h2>
+<table>
+  <tr><th>What</th><th>How</th></tr>
+  <tr><td>3D games</td><td>Copy the <code>games</code> folder to each laptop (or a USB stick) and open <code>index.html</code> in Chrome. Works <b>offline</b>. Progress is saved in that browser on that laptop, so each child should use the same laptop each time. If you have a website link, share that on KATE-D instead.</td></tr>
+  <tr><td>Colab notebooks</td><td>Upload the 5 files in <code>colab/</code> to your Google Drive. For each: Share → Anyone with the link (Viewer) → paste the link on KATE-D, labelled by age. Learners use <b>File → Save a copy in Drive</b>.</td></tr>
+  <tr><td>Slides</td><td>Share <code>Weeks1-4_Overview_Slides.pdf</code> on KATE-D.</td></tr>
+  <tr><td>Learner guides</td><td>Share the one-page guide for each age group (<code>guides/</code>) on KATE-D. Print the 3–6 and 6–9 guides for grown-up helpers.</td></tr>
+  <tr><td>Devices</td><td>Laptop or tablet with Chrome. The games also work on phones. Sound on helps young players (voice reading).</td></tr>
+</table>
+
+<h2 class="pb">3. Learning outcomes (same outcomes, different method)</h2>
+<table>
+  <tr><th>Outcome</th><th>3–6 Little Explorers</th><th>6–9 Junior Builders</th><th>9–12 Robot Rangers</th><th>12–15 Code Captains</th><th>15–18 AI Engineers</th></tr>
+  <tr><td>W1 Name sense / think / act; tell a robot from a machine</td><td>Robot or not (4 machines, voice)</td><td>+ what it senses</td><td>+ sense, think and act for each robot</td><td colspan="2">all 6 machines + explain “on its own”</td></tr>
+  <tr><td>W1 Say what AI is and why it can be wrong</td><td>Add fruit until AI is right</td><td>Fix the green mango</td><td colspan="3">Read the learned model table; name “bias”; rules vs AI sort</td></tr>
+  <tr><td>W2 Clear steps in the right order; debug</td><td>Arrow plan to charger, tea in 3 steps</td><td>+ bug hunt (1 bug), battery run</td><td>+ 2 bugs, <code>step_up</code> function</td><td>forward(n), par, 3 bugs, flowchart</td><td>+ maze boss</td></tr>
+  <tr><td>W3 Loops, variables, decisions</td><td>Repeat block dance, fast/slow race, which way the wheels go</td><td>+ follow the box</td><td>+ charge move, if/elif/else rules</td><td colspan="2">+ predict assignment code, edge-case tester (45, 30, 6, 5, −5, −6, −30, −31)</td></tr>
+  <tr><td>W4 Test a brain, find the bug, fix it</td><td>Be the brain, watch Junji, magic dials</td><td>+ precise words, magic dials</td><td>+ spot the minus bug, KP / KD, push</td><td>+ 4-part prompt, bet, test_all, push = 3</td><td>+ code review of AI code (radians, print, clamp)</td></tr>
+</table>
+
+<h2>4. Week by week: missions, questions and answers</h2>
+
+<h3>Week 1 · Robot Town — “Robots sense, think and act”</h3>
+<table>
+  <tr><th>Mission</th><th>Concept from the notes</th><th>The win needs…</th><th>Ask while they play</th></tr>
+  <tr><td>Robot or Not?</td><td>A robot senses, thinks and acts <b>on its own</b></td><td>Sorting every machine (toaster and RC car are not robots)</td><td>“Who does the thinking for the remote-control car?”</td></tr>
+  <tr><td>Robot Says</td><td>Sense → think → act, again and again (a loop)</td><td>Reacting right to 6 of 8 lamp colours</td><td>“Which part of you was the sensor? The motor?”</td></tr>
+  <tr><td>Teach the AI</td><td>AI learns from examples; too few or too alike → wrong; bias</td><td>Training examples that cover every test colour (the green mango)</td><td>“Why did it call the green mango an orange?”</td></tr>
+  <tr><td>Rules or Learning?</td><td>Normal program (rules) vs AI (examples)</td><td>Sorting 7 tools correctly</td><td>“Who wrote the alarm clock’s rule?”</td></tr>
+</table>
+<p><b>Answers.</b> TRY IT 1: an automatic door senses a person, decides to open, its motor acts: yes, it is a robot by our test. TRY IT 2: a self-driving car senses the person crossing, thinks “stop”, and acts by braking. TRY IT 3: calculator = normal program, face unlock = AI, alarm clock = normal program, video suggestions = AI. TRY IT 4: it calls the green mango something else (or guesses), because it never saw a green one. Quiz: sense, think, act · motors · no, a person thinks · from lots of examples · too few or too alike examples (bias).</p>
+
+<h3>Week 2 · Garden Path — “An algorithm is a recipe”</h3>
+<table>
+  <tr><th>Mission</th><th>Concept</th><th>The win needs…</th><th>Ask</th></tr>
+  <tr><td>Remote control</td><td>A program is your button presses written down</td><td>Docking</td><td>“Give two reasons a program beats pressing buttons.”</td></tr>
+  <tr><td>Tea recipe</td><td>Order matters</td><td>B, C, E, D, A (young: boil, pour, drink)</td><td>“What happens if we drink before we pour?”</td></tr>
+  <tr><td>Rock garden</td><td>Plan first, be exact; computers never guess</td><td>A whole program that docks; ⭐⭐⭐ at par</td><td>“Which way is Junji facing after that turn?”</td></tr>
+  <tr><td>Bug hunt (6+)</td><td>A wrong step is a bug; debugging</td><td>Fixing 1–3 changed commands</td><td>“Where did it first go wrong?”</td></tr>
+  <tr><td>Battery run (6+)</td><td>Plan around a limit</td><td>Fetching the +5 battery first (3 squares of power)</td><td>“Why can’t it drive straight to the charger?”</td></tr>
+  <tr><td>step_up (9+)</td><td><code>def</code> names a recipe; call it to run it</td><td>Climbing using step_up with at most 5 blocks</td><td>“Why is step_up() better than typing 4 moves each time?”</td></tr>
+  <tr><td>Flowchart (12+)</td><td>Oval / rectangle / diamond / arrow</td><td>Tracing 80% (loops back, never ends) and 15% (charger → End)</td><td>“Does 80% ever reach End?”</td></tr>
+</table>
+<p><b>Answers.</b> TRY IT 1 bug: “pour” comes before “wait for it to boil” (swap steps 3 and 4). Brushing teeth: the missing step is “brush your teeth”, between 2 and 3. TRY IT 2 (80%): Start → Check the battery → Battery low? No → Keep balancing → back to Check. It never reaches End. TRY IT 3 prints: <code>Hello, Robo</code> / <code>Now I am Balancer</code> / <code>Balancer Balancer</code>. TRY IT 4 prints <code>Hip</code>, <code>Hooray!</code>, <code>Hip</code>, <code>Hooray!</code>. Quiz: clear steps in the right order · a different order gives a different result · a wrong or missing step · the diamond · <code>def</code> names steps; they run only when called.</p>
+
+<h3>Week 3 · Loop Party & Battery Race — “Computers repeat and decide”</h3>
+<table>
+  <tr><th>Mission</th><th>Concept</th><th>The win needs…</th><th>Ask</th></tr>
+  <tr><td>Clap, clap, stomp</td><td>A loop repeats steps</td><td>The 12-move dance from a loop (⭐⭐⭐ with 4 blocks)</td><td>“What would you change for 100 claps?”</td></tr>
+  <tr><td>Follow the box (6+)</td><td>Variables; <code>=</code> means put in</td><td>Predicting the final value (coins = 12; total = 10; battery = −10)</td><td>“What is in the box after this line?”</td></tr>
+  <tr><td>Battery race</td><td>while loop + if / elif / else, from the notes’ text game</td><td>Reaching 50 m (⭐⭐⭐ in ≤ 8 turns with charging)</td><td>“Which part is the loop? Which parts are decisions?”</td></tr>
+  <tr><td>IF–THEN rules</td><td>Decisions keep Junji up (lean forward → drive forward)</td><td>Junji upright 10 s in the physics sim</td><td>“Why does Junji need a loop AND decisions?”</td></tr>
+  <tr><td>Tilt tester (12+)</td><td>Edge cases, &gt; vs &gt;=</td><td>All 8 assignment test values passing</td><td>“What does tilt &gt; 5 give when tilt is 5?”</td></tr>
+</table>
+<p><b>Answers.</b> TRY IT 1: 12. TRY IT 2: 0, 2, 4. TRY IT 3: 10, 6, 2. TRY IT 4: Jumper. TRY IT 5: 9. Assignment Q1: <code>1 1</code>, <code>2 3</code>, <code>3 6</code>, <code>4 10</code>, <code>Total: 10</code>. Q2: −10 (the check runs at the start of each round: 50 → 35 → 20 → 5 → −10). Q3: <code>big 8</code>, <code>big 16</code> (the <code>if n &gt; 5</code> line decides). Q4: 70 and 100. Quiz: a loop repeats steps; <code>while</code> when you don’t know how many rounds · range(4) = 0, 1, 2, 3 · one branch · a named box holding a value · it sends an answer back.</p>
+
+<h3>Week 4 · Junji Lab — “Ask clearly, then check”</h3>
+<table>
+  <tr><th>Mission</th><th>Concept</th><th>The win needs…</th><th>Ask</th></tr>
+  <tr><td>Be the brain</td><td>Sense → think → act by hand (slowed simulation)</td><td>Keeping Junji up 10 s</td><td>“Which way do the wheels go when Junji leans forward?”</td></tr>
+  <tr><td>Robot detective</td><td>Units, directions, limits: the Rules part of a prompt</td><td>Correct answers after each experiment</td><td>“Would the AI have guessed that?”</td></tr>
+  <tr><td>Precise prompt (6+)</td><td>What / Behaviour / Rules / Audience; bet before testing</td><td>A 4-part prompt whose brain stands 10 s</td><td>“Which part was missing when it fell?”</td></tr>
+  <tr><td>Spot the bug (9+)</td><td>Code that runs with no error can still be wrong</td><td>Tapping the minus sign</td><td>“Why did it fall in 0.3 s?”</td></tr>
+  <tr><td>Knobs</td><td>power = KP × tilt + KD × tilt_speed</td><td>10 s up; ⭐⭐⭐ survives a 2 N push</td><td>“What did KP alone do on the graph?”</td></tr>
+  <tr><td>test_all (12+)</td><td>Normal, edge and regression tests</td><td>All 4 levels; push = 3 shows the motor limit</td><td>“Why re-run old tests after a fix?”</td></tr>
+  <tr><td>Code review (15+)</td><td>Reading AI code: radians, 1000 prints, no clamp</td><td>Fixing all 3 lines and surviving a push</td><td>“What does math.radians(10) give?”</td></tr>
+</table>
+<p><b>Simulator facts (the same in the games and the notebooks).</b> No brain: falls forward in about 0.7 s. Minus-sign bug: falls in about 0.3 s. The radians brain: falls at about 1.5 s. KP alone: wobbles more and more, lasting at most about 6 s (best near KP = 0.03). KP 0.3 with KD 0.01–0.02 balances 10 s, survives a 2 N push and comes back from ±25°. A 3 N push always wins: the power is already at its limit of 1. <b>Quiz:</b> vibe coding = describe in plain words, AI writes the code, you test and fix; you are responsible · What, Behaviour, Rules, Audience · the AI can’t see Junji · an input at the limits (a 2 N push, a 25° start) · a fix can break something that used to work.</p>
+
+<h2>5. Marking the Colab hand-in</h2>
+<p>Each Colab notebook <b>is the 3D games</b>, all four weeks, set to the learner’s age. The last cell, <b>Get my certificate 🏅</b>, shows how many missions and stars the learner won in each week. Check that the certificate is in the shared notebook. Then ask the learner to explain one mission in their own words, using the “Ask while they play” questions above. Note: stars are counted while the notebook is open. If the runtime restarts, the learner replays a mission and runs the certificate again.</p>
+</main>
+</body>
+</html>
